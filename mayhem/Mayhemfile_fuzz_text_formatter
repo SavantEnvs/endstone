@@ -1,0 +1,11 @@
+project: savantenvs/endstone
+target: fuzz_text_formatter
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_text_formatter/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz_text_formatter
+    libfuzzer: true
+    timeout: 5

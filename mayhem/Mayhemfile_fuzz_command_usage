@@ -1,0 +1,11 @@
+project: savantenvs/endstone
+target: fuzz_command_usage
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_command_usage/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz_command_usage
+    libfuzzer: true
+    timeout: 5

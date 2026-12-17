@@ -1,0 +1,11 @@
+project: savantenvs/endstone
+target: fuzz_ban_list
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_ban_list/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz_ban_list
+    libfuzzer: true
+    timeout: 5

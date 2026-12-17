@@ -1,0 +1,11 @@
+project: savantenvs/endstone
+target: fuzz_nbt
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_nbt/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz_nbt
+    libfuzzer: true
+    timeout: 5
